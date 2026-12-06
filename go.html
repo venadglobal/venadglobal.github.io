@@ -8,8 +8,6 @@
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#0D1F3C"/>
 <link rel="canonical" href="https://venadglobal.org/go.html"/>
-<link rel="preconnect" href="https://www.skills.google"/>
-<link rel="dns-prefetch" href="https://www.skills.google"/>
 <!-- GA4 - Same as VGC main site -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2BZDPM9EZM"></script>
 <script>
@@ -18,8 +16,8 @@
   gtag('js', new Date());
   gtag('config', 'G-2BZDPM9EZM');
 </script>
-<!-- Fallback redirect if JS is blocked - 1.5 sec -->
-<meta http-equiv="refresh" content="1.5; url=https://www.skills.google/public_profiles/94ed9c64-b219-4e43-8f23-b411eb4a37de"/>
+<!-- Fallback redirect if JS is blocked - 3 sec -->
+<meta http-equiv="refresh" content="3; url=https://www.skills.google/public_profiles/94ed9c64-b219-4e43-8f23-b411eb4a37de"/>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:Arial,Helvetica,sans-serif;background:#F7F5F0;color:#1a1a2e;min-height:100vh;display:flex;flex-direction:column}
@@ -51,11 +49,10 @@
     <p class="sub">Instant Link - Taking you to Google Skills Badges...</p>
 
     <div class="loader"><i></i></div>
-    <div class="status" id="statusText">Redirecting instantly...</div>
+    <div class="status" id="statusText">Redirecting in 1 second...</div>
 
     <a class="btn" id="goBtn" href="https://www.skills.google/public_profiles/94ed9c64-b219-4e43-8f23-b411eb4a37de">Didn't open? Click here →</a>
     <p class="small">Want to go back to VGC? <a href="https://venadglobal.org/">venadglobal.org →</a></p>
-    <p class="small">Read latest articles: <a href="https://venadglobal.org/blog/">Visit our Blog →</a></p>
   </div>
 
   <div class="footer">venadglobal.org &nbsp;•&nbsp; Honest Guidance from Kerala</div>
@@ -76,19 +73,18 @@
       utm_source: src,
       utm_medium: med,
       utm_campaign: camp,
-      page_path: '/go.html',
-      transport_type: 'beacon'
+      page_path: '/go.html'
     });
   } catch(e){}
 
   var done = false;
   function go(){
     if(done) return; done = true;
-    window.location.replace(DEST);
+    window.location.href = DEST;
   }
 
-  // Main fast redirect - 0.7 sec, GA will NOT block redirect
-  setTimeout(go, 700);
+  // Main fast redirect - 1.2 sec, enough for GA to fire
+  setTimeout(go, 1200);
 
   // Manual button - instant
   var btn = document.getElementById('goBtn');
@@ -101,7 +97,5 @@
   }
 })();
 </script>
-<!-- VGC Common - Same as main site, defer so redirect stays fast -->
-<script src="/vgc-common.js" defer></script>
 </body>
 </html>
